@@ -1,0 +1,79 @@
+# Git 常用指令速查
+
+## 基础配置
+git config --global user.name "用户名"          # 设置全局用户名
+git config --global user.email "邮箱"           # 设置全局邮箱
+git config --global alias.别名 命令              # 设置命令别名，如：git config --global alias.co checkout
+
+## 仓库操作
+git init                                        # 初始化本地仓库
+git clone 仓库地址                               # 克隆远程仓库到本地
+git remote -v                                   # 查看远程仓库地址
+git remote add origin 仓库地址                    # 添加远程仓库地址
+
+## 日常操作（最重要）
+git status                                      # 查看当前仓库状态（哪些文件被修改/ staged/未跟踪）
+git add 文件名                                   # 将文件添加到暂存区
+git add .                                       # 将所有修改添加到暂存区
+git commit -m "提交说明"                          # 提交暂存区的修改到本地仓库
+git commit -am "提交说明"                         # 跳过add直接提交已跟踪的文件（仅限修改/删除）
+git push                                        # 推送提交到远程仓库
+git pull                                        # 拉取远程更新并合并
+git fetch                                       # 仅拉取远程更新，不合并
+
+## 分支操作
+git branch                                      # 查看本地所有分支
+git branch -a                                   # 查看所有分支（包括远程）
+git branch 分支名                                # 创建新分支
+git checkout 分支名                              # 切换到指定分支
+git checkout -b 分支名                           # 创建并切换到新分支
+git switch 分支名                                # 切换分支（新版命令）
+git switch -c 分支名                             # 创建并切换（新版命令）
+git merge 分支名                                 # 将指定分支合并到当前分支
+git branch -d 分支名                             # 删除本地分支
+git push origin --delete 分支名                  # 删除远程分支
+
+## 查看历史
+git log                                         # 查看提交历史
+git log --oneline                               # 简洁模式查看提交历史
+git log --graph                                 # 图形化查看分支历史
+git diff                                        # 查看未暂存的修改内容
+git diff --staged                               # 查看已暂存的修改内容
+git show 提交ID                                 # 查看某次提交的具体内容
+
+## 撤销与回退
+git checkout -- 文件名                           # 撤销文件未暂存的修改（恢复到最后一次提交状态）
+git reset HEAD 文件名                            # 取消暂存（从暂存区移出）
+git reset --soft HEAD~1                         # 回退提交，保留修改在暂存区
+git reset --mixed HEAD~1                        # 回退提交，保留修改在工作区（默认）
+git reset --hard HEAD~1                         # 完全回退，丢弃所有修改（危险！）
+git revert 提交ID                               # 创建一个新提交来撤销指定提交（安全）
+
+## 暂存操作
+git stash                                       # 暂存当前工作区的修改
+git stash list                                  # 查看所有暂存记录
+git stash pop                                   # 恢复暂存并删除记录
+git stash apply                                 # 恢复暂存但保留记录
+
+## 标签操作
+git tag                                         # 查看所有标签
+git tag 标签名                                   # 创建轻量标签
+git tag -a 标签名 -m "说明"                       # 创建附注标签
+git tag -d 标签名                                # 删除本地标签
+git push origin 标签名                           # 推送标签到远程
+
+## 进阶操作
+git rebase 分支名                                # 变基操作（整理提交历史）
+git cherry-pick 提交ID                          # 挑选某个提交应用到当前分支
+git bisect start                                # 二分查找bug定位
+git reflog                                      # 查看所有操作记录（用于恢复误删的提交）
+
+## 子模块操作
+git submodule add 仓库地址 路径                   # 添加子模块
+git submodule update --init --recursive         # 初始化并更新子模块
+
+## 清理与同步
+git clean -fd                                   # 删除未跟踪的文件和目录
+git prune                                       # 清理悬空的提交对象
+git fetch --all                                 # 获取所有远程更新
+git fetch origin                                # 从origin获取更新
